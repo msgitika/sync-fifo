@@ -1,0 +1,37 @@
+[*]
+[*] GTKWave Analyzer v4.0.0-prealpha (e40ba79) (w)1999-2022 BSI
+[*] Thu Dec 03 19:03:38 2026
+[*]
+[dumpfile] "C:\fifo\dump.vcd"
+[dumpfile_mtime] "Thu Dec 03 18:54:07 2026"
+[dumpfile_size] 208685
+[savefile] "C:\fifo\waveforms\fifo.gtkw"
+[timestart] 0
+[size] 1920 983
+[pos] -251 -248
+*-6.482552 249 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[treeopen] tb.
+[sst_width] 280
+[signals_width] 179
+[sst_expanded] 1
+[sst_vpaned_height] 281
+@28
+tb.clk
+@24
+tb.count[4:0]
+@28
+tb.empty
+tb.full
+tb.overflow
+@22
+tb.rd_data[7:0]
+@28
+tb.rd_en
+tb.rst
+tb.underflow
+@22
+tb.wr_data[7:0]
+@28
+tb.wr_en
+[pattern_trace] 1
+[pattern_trace] 0
