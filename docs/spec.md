@@ -48,13 +48,19 @@ Reset is synchronous: when `rst` is high at a rising clock edge, the pointers, t
 | Full | 1 | 1 | accepted | accepted | 0 |
 
 6. Design decisions
-- Overflow policy: a write to a full FIFO is dropped and does not overwrite stored data.
-- Underflow policy: a read from an empty FIFO is refused and `rd_data` is not valid.
-- Error flags: `overflow` and `underflow` 
+- Overflow policy: a write to a full FIFO is dropped and does not overwrite stored data. This preserves the guarantee that every accepted word is read out in order.
+- Underflow policy: a read from an empty FIFO is refused; `rd_data` is not meaningful when `empty` is high.
+- Error flags: `overflow` and `underflow` are registered, so they pulse for one cycle, one cycle after the refused request.
 - Full with simultaneous read and write: both are accepted, so the count is unchanged. The write logic therefore depends on `rd_en`.
 - Empty with simultaneous read and write: the write is accepted and the read is refused. Data is never passed straight through.
 - Full/empty method: an occupancy counter. (Alternatives considered: an extra pointer bit, or leaving one slot unused.)
+- Valid configurations: `DEPTH >= 2`. Non-power-of-two depths are supported because the pointers wrap explicitly at `DEPTH-1`.
 
-7. Open items
-- Read timing: whether `rd_data` is valid in the same cycle as `rd_en` or one cycle later. This will be decided at the start of RTL design, since it affects the memory structure.
-- Behaviour of `rd_data` during and after reset.
+7. Read timing
+`rd_data` always shows the oldest stored word, with no clock delay. A read only advances the read pointer.
+
+8. Open items
+- The memory contents are not reset, so `rd_data` is only meaningful when `empty` is 0.
+
+9. Status
+RTL implemented and verified in simulation. See `README.md`, `docs/verification_report.md` and `docs/synthesis_report.md`.
